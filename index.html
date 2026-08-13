@@ -20,7 +20,7 @@
 <header class="bg-slate-800 text-white py-4 shadow-md mb-6 no-print">
     <div class="container mx-auto px-4 flex justify-between items-center">
         <div>
-            <h1 class="text-xl font-bold">Aplikasi Surat Pemindah bukuan (Pinbuk)</h1>
+            <h1 class="text-xl font-bold">Aplikasi Surat Pemindahbukuan (Pinbuk)</h1>
             <p class="text-xs text-slate-300">Sekretariat DPMDPPPA Kabupaten Hulu Sungai Selatan</p>
         </div>
         <button onclick="eksporRegisterCSV()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-1.5 px-4 rounded shadow text-xs transition cursor-pointer">
@@ -506,6 +506,17 @@
             nominal: totalNominal(),
             baris: baris.map(({id, ...rest}) => rest)
         };
+
+        // konfirmasi dulu sebelum benar-benar disimpan
+        const ringkasan =
+            `Mohon periksa kembali sebelum disimpan:\n\n` +
+            `No. Pinbuk   : ${nomor}\n` +
+            `Perihal      : ${perihal}\n` +
+            `Tanggal      : ${formatTanggalPanjang(tglSurat)}\n` +
+            `Jumlah Penerima : ${data.baris.length} orang/pihak\n` +
+            `Nominal Total   : Rp ${formatRupiah(data.nominal)}\n\n` +
+            `Apakah data di atas sudah benar?`;
+        if (!confirm(ringkasan)) return;
 
         // simpan rincian penuh di perangkat ini supaya bisa dimuat ulang untuk cetak
         cacheDetail[nomor] = data;
